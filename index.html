@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="student-app">
+
+        <!-- Sidebar Menu Start -->
+        <aside class="student-sidebar">
+            <div class="student-logo">
+                <div class="student-logo-icon">E</div>
+                <div class="student-logo-name">Edviro<small>Learn. Grow. Succeed.</small></div>
+            </div>
+
+            <div class="student-welcome">
+                <strong>Good Morning!</strong>
+                <span id="student-current-date"></span>
+            </div>
+
+            <nav class="student-navigation">
+                <a href="#" class="student-menu-link"><i class="fa-solid fa-table-cells-large"></i>Dashboard</a>
+                <a href="#" class="student-menu-link student-menu-active"><i class="fa-solid fa-user-graduate"></i>Students</a>
+                <a href="#" class="student-menu-link"><i class="fa-solid fa-book-open"></i>Course</a>
+                <a href="#" class="student-menu-link"><i class="fa-regular fa-heart"></i>Wishlist</a>
+                <a href="#" class="student-menu-link"><i class="fa-regular fa-comment-dots"></i>Chat</a>
+                <a href="#" class="student-menu-link"><i class="fa-solid fa-receipt"></i>Transaction</a>
+                <a href="#" class="student-menu-link"><i class="fa-solid fa-certificate"></i>Certificate</a>
+            </nav>
+
+            <div class="student-sidebar-bottom">
+                <a href="#" class="student-menu-link"><i class="fa-regular fa-circle-question"></i>Help &amp; Information</a>
+                <a href="#" class="student-menu-link"><i class="fa-solid fa-gear"></i>Setting</a>
+                <a href="#" class="student-menu-link"><i class="fa-solid fa-right-from-bracket"></i>Logout</a>
+            </div>
+        </aside>
+        <!-- Sidebar Menu End -->
+
+        <!-- Main Content Start -->
+        <main class="student-main">
+
+            <!-- Header Start -->
+            <header class="student-header">
+                <div>
+                    <h1>Students</h1>
+                    <p>Track your manage and LMS platform performance</p>
+                </div>
+
+                <div class="student-header-right">
+                    <label class="student-top-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" placeholder="Search..." aria-label="Search">
+                        <i class="fa-solid fa-sliders"></i>
+                    </label>
+                    <button class="student-notification" aria-label="Notifications">
+                        <i class="fa-regular fa-bell"></i><span></span>
+                    </button>
+                    <img class="student-profile" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Profile">
+                </div>
+            </header>
+            <!-- Header End -->
+
+            <section class="student-content">
+
+                <!-- Top Buttons Start -->
+                <div class="student-toolbar">
+                    <div>
+                        <button class="student-cancel-btn" id="student-cancel-btn">
+                            <i class="fa-solid fa-xmark"></i> Cancel
+                        </button>
+                        <button class="student-add-btn" id="student-add-btn">
+                            <i class="fa-solid fa-plus"></i> Add Student
+                        </button>
+                    </div>
+                </div>
+                <!-- Top Buttons End -->
+
+                <!-- Search and Filter Start -->
+                <div class="student-table-tools">
+                    <label class="student-search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="student-search" placeholder="Search by ID, product, or others...">
+                    </label>
+
+                    <div class="student-filter-wrap">
+                        <button class="student-filter-btn" id="student-filter-btn">
+                            <i class="fa-solid fa-filter"></i> Filters
+                        </button>
+
+                        <div class="student-filter-menu" id="student-filter-menu">
+                            <label>Status
+                                <select id="student-status-filter">
+                                    <option value="all">All Students</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Suspend">Suspend</option>
+                                </select>
+                            </label>
+
+                            <label>Course
+                                <select id="student-course-filter">
+                                    <option value="all">All Courses</option>
+                                </select>
+                            </label>
+
+                            <button id="student-clear-filter">Clear Filters</button>
+                        </div>
+                    </div>
+
+                    <button class="student-date-btn" id="student-date-btn">
+                        <i class="fa-regular fa-calendar"></i> March 01 - March 14
+                    </button>
+                </div>
+                <!-- Search and Filter End -->
+
+                <!-- Student Table Start -->
+                <div class="student-table-scroll">
+                    <table class="student-table">
+                        <thead>
+                            <tr>
+                                <th data-sort="name">Name <i class="fa-solid fa-arrow-down-wide-short"></i></th>
+                                <th data-sort="course">Course <i class="fa-solid fa-arrow-down-wide-short"></i></th>
+                                <th data-sort="fee">Course Fee <i class="fa-solid fa-arrow-down-wide-short"></i></th>
+                                <th data-sort="userId">User ID <i class="fa-solid fa-arrow-down-wide-short"></i></th>
+                                <th data-sort="status">Status <i class="fa-solid fa-arrow-down-wide-short"></i></th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-table-body"></tbody>
+                    </table>
+                    <div class="student-empty" id="student-empty">No students found.</div>
+                </div>
+                <!-- Student Table End -->
+
+                <!-- Pagination Start -->
+                <div class="student-table-footer">
+                    <span id="student-page-info"></span>
+                    <div class="student-pagination" id="student-pagination"></div>
+                </div>
+                <!-- Pagination End -->
+
+            </section>
+        </main>
+        <!-- Main Content End -->
+    </div>
+
+    <!-- Add and Edit Student Popup Start -->
+    <div class="student-modal" id="student-modal">
+        <div class="student-modal-box">
+            <div class="student-modal-heading">
+                <div>
+                    <h2 id="student-modal-title">Add Student</h2>
+                    <p>Enter the student details below.</p>
+                </div>
+                <button type="button" id="student-modal-close" class="student-modal-close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="student-form">
+                <input type="hidden" id="student-edit-id">
+
+                <label>Student Name
+                    <input type="text" id="student-name" placeholder="Enter full name" required>
+                </label>
+
+                <label>Course
+                    <select id="student-course" required>
+                        <option value="">Select course</option>
+                        <option>Python Basic Live</option>
+                        <option>Web Development</option>
+                        <option>Creative Thinking</option>
+                        <option>Node &amp; Express</option>
+                        <option>UI/UX Design</option>
+                        <option>API Testing</option>
+                    </select>
+                </label>
+
+                <div class="student-form-row">
+                    <label>Course Fee ($)
+                        <input type="number" id="student-fee" min="0" value="149" required>
+                    </label>
+                    <label>Status
+                        <select id="student-status">
+                            <option>Active</option>
+                            <option>Pending</option>
+                            <option>Suspend</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="student-form-actions">
+                    <button type="button" class="student-modal-cancel" id="student-form-cancel">Cancel</button>
+                    <button type="submit" class="student-add-btn">Save Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Add and Edit Student Popup End -->
+
+    <!-- JavaScript Files -->
+    <script src="js/student-data.js"></script>
+    <script src="js/student-pagination.js"></script>
+    <script src="js/student-table.js"></script>
+    <script src="js/student-search-filter.js"></script>
+    <script src="js/student-form.js"></script>
+    <script src="js/student-actions.js"></script>
+</body>
+</html>

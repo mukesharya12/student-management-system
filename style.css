@@ -1,0 +1,678 @@
+/* Common CSS Start */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f3ff;
+    color: #252438;
+    font-size: 13px;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+/* Common CSS End */
+
+/* Main Layout Start */
+.student-app {
+    display: flex;
+    min-height: 100vh;
+    padding: 7px;
+}
+
+.student-main {
+    flex: 1;
+    min-width: 0;
+    background: #f7f6ff;
+    padding: 28px 30px 18px;
+}
+/* Main Layout End */
+
+/* Sidebar Menu CSS Start */
+.student-sidebar {
+    width: 176px;
+    min-width: 176px;
+    background: #101010;
+    color: #fff;
+    min-height: calc(100vh - 14px);
+    padding: 25px 14px 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.student-logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px 12px 25px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.student-logo-icon {
+    width: 29px;
+    height: 29px;
+    border: 1px solid #aaa;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+}
+
+.student-logo-name small {
+    display: block;
+    color: #999;
+    font-size: 7px;
+    margin-top: 3px;
+    font-weight: normal;
+}
+
+.student-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9px;
+    padding: 0 10px 20px;
+}
+
+.student-welcome span {
+    color: #858585;
+    font-size: 7px;
+}
+
+.student-navigation, .student-sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.student-nav-link, .student-menu-link {
+    height: 34px;
+    padding: 0 10px;
+    color: #c4c4c4;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.student-menu-link i {
+    width: 15px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.student-menu-link:hover {
+    background: #24212d;
+    color: #fff;
+}
+
+.student-menu-active {
+    color: #fff;
+    background: #241044;
+    box-shadow: inset 3px 0 #8b39ef;
+}
+
+.student-sidebar-bottom {
+    margin-top: auto;
+}
+/* Sidebar Menu CSS End */
+
+/* Header CSS Start */
+.student-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 38px;
+}
+
+.student-header h1 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.student-header p {
+    color: #9998a8;
+    font-size: 10px;
+}
+
+.student-header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.student-top-search {
+    width: 155px;
+    height: 31px;
+    border: 1px solid #e8e6f1;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    color: #b5b3c0;
+    gap: 7px;
+}
+
+.student-top-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+}
+
+.student-notification {
+    position: relative;
+    border: 0;
+    background: transparent;
+    font-size: 17px;
+    color: #555;
+}
+
+.student-notification span {
+    position: absolute;
+    right: 1px;
+    top: 2px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ed515d;
+}
+
+.student-profile {
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+/* Header CSS End */
+
+/* Top Buttons CSS Start */
+.student-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 13px;
+}
+
+.student-toolbar button {
+    height: 34px;
+    padding: 0 14px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.student-cancel-btn {
+    color: #c44b58;
+    background: #fff;
+    border: 1px solid #f0dce0;
+    margin-right: 7px;
+}
+
+.student-add-btn {
+    color: #fff;
+    background: #7139dc;
+    border: 0;
+    box-shadow: 0 4px 10px #7139dc25;
+}
+
+.student-add-btn:hover {
+    background: #5d29c4;
+}
+/* Top Buttons CSS End */
+
+/* Search and Filter CSS Start */
+.student-table-tools {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.student-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    height: 38px;
+    padding: 0 13px;
+    background: #fff;
+    border: 1px solid #eeedf4;
+    border-radius: 7px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+.student-search-box input {
+    border: 0;
+    outline: 0;
+    width: 100%;
+    font-size: 10px;
+}
+
+.student-filter-wrap {
+    position: relative;
+}
+
+.student-filter-btn, .student-date-btn {
+    height: 38px;
+    padding: 0 13px;
+    background: #fff;
+    border: 1px solid #eeedf4;
+    border-radius: 7px;
+    color: #777783;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.student-date-btn {
+    min-width: 145px;
+}
+
+.student-filter-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 42px;
+    width: 190px;
+    padding: 14px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px #24204418;
+    z-index: 5;
+}
+
+.student-filter-open {
+    display: block;
+}
+
+.student-filter-menu label, .student-modal-box label {
+    display: block;
+    color: #656477;
+    font-size: 11px;
+    margin-bottom: 11px;
+}
+
+.student-filter-menu select {
+    width: 100%;
+    height: 31px;
+    margin-top: 6px;
+    border: 1px solid #e7e5ef;
+    border-radius: 5px;
+    padding: 0 7px;
+    background: #fff;
+}
+
+.student-filter-menu button {
+    width: 100%;
+    height: 29px;
+    border: 0;
+    border-radius: 5px;
+    color: #6d35d1;
+    background: #f2edff;
+}
+/* Search and Filter CSS End */
+
+/* Student Table CSS Start */
+.student-table-scroll {
+    overflow-x: auto;
+    background: #fff;
+    border-radius: 7px;
+}
+
+.student-table {
+    width: 100%;
+    min-width: 690px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.student-table th {
+    height: 38px;
+    padding: 0 9px;
+    color: #292837;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.student-table th:last-child {
+    cursor: default;
+}
+
+.student-table th:first-child, .student-table td:first-child {
+    padding-left: 12px;
+}
+
+.student-table th i {
+    font-size: 10px;
+    margin-left: 3px;
+}
+
+.student-table td {
+    height: 42px;
+    padding: 4px 9px;
+    font-size: 10px;
+    color: #555463;
+}
+
+.student-table tbody tr:nth-child(odd) {
+    background: #fff0f1;
+}
+
+.student-table tbody tr:nth-child(even) {
+    background: #fff;
+}
+
+.student-table tbody tr:hover {
+    background: #f4efff;
+}
+
+.student-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 170px;
+}
+
+.student-name-cell img {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.student-name-cell strong {
+    display: block;
+    color: #292837;
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.student-name-cell small {
+    display: block;
+    color: #9694a1;
+    font-size: 9px;
+}
+
+.student-status {
+    display: inline-block;
+    min-width: 54px;
+    text-align: center;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 9px;
+}
+
+.student-status-active {
+    color: #087d42;
+    background: #25e982;
+}
+
+.student-status-pending {
+    color: #766400;
+    background: #fff56a;
+}
+
+.student-status-suspend {
+    color: #b34b55;
+    background: #ffdce0;
+}
+
+.student-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.student-edit-btn, .student-delete-btn {
+    width: 25px;
+    height: 25px;
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+}
+
+.student-edit-btn {
+    border: 1px solid #c9c7d1;
+    color: #8a8794;
+    background: transparent;
+}
+
+.student-delete-btn {
+    border: 0;
+    color: #fff;
+    background: #df151d;
+}
+
+.student-empty {
+    display: none;
+    text-align: center;
+    padding: 35px;
+    color: #999;
+}
+/* Student Table CSS End */
+
+/* Pagination CSS Start */
+.student-table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 4px 0;
+    color: #9997a5;
+    font-size: 10px;
+}
+
+.student-pagination {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.student-page-btn {
+    border: 0;
+    background: transparent;
+    color: #555;
+    width: 23px;
+    height: 23px;
+    border-radius: 50%;
+}
+
+.student-page-active {
+    color: #fff;
+    background: #241044;
+}
+/* Pagination CSS End */
+
+/* Add and Edit Popup CSS Start */
+.student-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #17132670;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    z-index: 10;
+}
+
+.student-modal-show {
+    display: flex;
+}
+
+.student-modal-box {
+    width: 420px;
+    max-width: 100%;
+    background: #fff;
+    border-radius: 10px;
+    padding: 22px;
+    box-shadow: 0 15px 45px #17132630;
+}
+
+.student-modal-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.student-modal-heading h2 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.student-modal-heading p {
+    color: #999;
+    font-size: 11px;
+}
+
+.student-modal-close {
+    border: 0;
+    background: transparent;
+    font-size: 18px;
+    color: #888;
+}
+
+.student-modal-box input, .student-modal-box select {
+    display: block;
+    width: 100%;
+    height: 36px;
+    margin-top: 6px;
+    padding: 0 10px;
+    border: 1px solid #e5e3ed;
+    border-radius: 5px;
+    outline: none;
+    background: #fff;
+    color: #444;
+}
+
+.student-modal-box input:focus, .student-modal-box select:focus {
+    border-color: #8a5be2;
+}
+
+.student-form-row {
+    display: flex;
+    gap: 12px;
+}
+
+.student-form-row label {
+    flex: 1;
+}
+
+.student-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.student-form-actions button {
+    height: 34px;
+    padding: 0 15px;
+    border-radius: 5px;
+}
+
+.student-modal-cancel {
+    border: 1px solid #e5e3ed;
+    color: #777;
+    background: #fff;
+}
+/* Add and Edit Popup CSS End */
+
+/* Responsive CSS Start */
+@media (max-width: 800px) {
+    .student-sidebar {
+        width: 150px;
+        min-width: 150px;
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    .student-main {
+        padding: 22px 16px;
+    }
+
+    .student-header {
+        margin-bottom: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .student-app {
+        padding: 0;
+    }
+
+    .student-sidebar {
+        width: 58px;
+        min-width: 58px;
+        padding: 15px 6px;
+    }
+
+    .student-logo {
+        padding: 4px 8px 25px;
+    }
+
+    .student-logo-name, .student-welcome {
+        display: none;
+    }
+
+    .student-menu-link {
+        justify-content: center;
+        padding: 0;
+        font-size: 0;
+    }
+
+    .student-menu-link i {
+        font-size: 16px;
+    }
+
+    .student-main {
+        padding: 20px 12px;
+    }
+
+    .student-header {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .student-header-right {
+        gap: 8px;
+    }
+
+    .student-top-search {
+        display: none;
+    }
+
+    .student-table-tools {
+        flex-wrap: wrap;
+    }
+
+    .student-search-box {
+        flex-basis: 100%;
+    }
+
+    .student-date-btn {
+        flex: 1;
+    }
+
+    .student-table-footer {
+        align-items: flex-start;
+        gap: 10px;
+        flex-direction: column;
+    }
+}
+/* Responsive CSS End */
